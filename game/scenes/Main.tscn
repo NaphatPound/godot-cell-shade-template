@@ -1,0 +1,414 @@
+[gd_scene load_steps=30 format=3 uid="uid://btemplate_main"]
+
+[ext_resource type="PackedScene" uid="uid://btemplate_player" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://zombie_root" path="res://scenes/Zombie.tscn" id="2_zombie"]
+[ext_resource type="PackedScene" uid="uid://hud_canvas" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://scripts/branch.gd" id="5_branch"]
+[ext_resource type="Script" path="res://scripts/zombie_spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" uid="uid://pause_menu" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://portal_root" path="res://scenes/Portal.tscn" id="8_portal"]
+[ext_resource type="PackedScene" uid="uid://game_over" path="res://scenes/GameOver.tscn" id="9_over"]
+[ext_resource type="PackedScene" uid="uid://heal_orb" path="res://scenes/HealOrb.tscn" id="10_orb"]
+[ext_resource type="PackedScene" uid="uid://upgrade_menu" path="res://scenes/UpgradeMenu.tscn" id="11_up"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.02, 0.02, 0.04, 1)
+sky_horizon_color = Color(0.10, 0.08, 0.06, 1)
+ground_horizon_color = Color(0.06, 0.05, 0.04, 1)
+ground_bottom_color = Color(0.01, 0.01, 0.02, 1)
+sun_angle_max = 25.0
+sun_curve = 0.35
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.18, 0.20, 0.28, 1)
+ambient_light_energy = 0.40
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.05, 0.06, 0.10, 1)
+fog_light_energy = 0.4
+fog_density = 0.012
+glow_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(50, 0.4, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(50, 0.4, 50)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_disc"]
+radius = 6.0
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_disc"]
+top_radius = 6.0
+bottom_radius = 6.0
+height = 0.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 5.6
+outer_radius = 6.0
+ring_segments = 64
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
+size = Vector3(40, 6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(40, 6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_strip"]
+size = Vector3(40, 0.18, 0.55)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_strip"]
+size = Vector3(40, 0.18, 0.55)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pillar"]
+radius = 0.6
+height = 6.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar"]
+top_radius = 0.55
+bottom_radius = 0.7
+height = 6.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pillar_cap"]
+top_radius = 0.7
+bottom_radius = 0.7
+height = 0.4
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_branch"]
+radius = 0.4
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_branch"]
+top_radius = 0.05
+bottom_radius = 0.5
+height = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_floater"]
+size = Vector3(0.7, 0.7, 0.7)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("4_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.85355, -0.35355, 0.38268, 0, 0.73369, 0.6794, -0.52125, -0.58, 0.62686, 6, 14, 6)
+light_energy = 0.95
+light_color = Color(1, 0.96, 0.88, 1)
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="CenterDisc" type="StaticBody3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/CenterDisc"]
+shape = SubResource("CylinderShape3D_disc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/CenterDisc"]
+mesh = SubResource("CylinderMesh_disc")
+
+[node name="CenterRing" type="MeshInstance3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+mesh = SubResource("TorusMesh_ring")
+
+[node name="WallN" type="StaticBody3D" parent="World" groups=["env_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/WallN"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/WallN"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="StripUpper" type="MeshInstance3D" parent="World/WallN" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="StripLower" type="MeshInstance3D" parent="World/WallN" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="WallS" type="StaticBody3D" parent="World" groups=["env_light"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/WallS"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/WallS"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="StripUpper" type="MeshInstance3D" parent="World/WallS" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="StripLower" type="MeshInstance3D" parent="World/WallS" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="WallE" type="StaticBody3D" parent="World" groups=["env_light"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 3, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/WallE"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/WallE"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="StripUpper" type="MeshInstance3D" parent="World/WallE" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="StripLower" type="MeshInstance3D" parent="World/WallE" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="WallW" type="StaticBody3D" parent="World" groups=["env_light"]]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -20, 3, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/WallW"]
+shape = SubResource("BoxShape3D_wall")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/WallW"]
+mesh = SubResource("BoxMesh_wall")
+
+[node name="StripUpper" type="MeshInstance3D" parent="World/WallW" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="StripLower" type="MeshInstance3D" parent="World/WallW" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.4, 0)
+mesh = SubResource("BoxMesh_wall_strip")
+
+[node name="PillarNE" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.25, -17)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/PillarNE"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/PillarNE"]
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="Cap" type="MeshInstance3D" parent="World/PillarNE" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+mesh = SubResource("CylinderMesh_pillar_cap")
+
+[node name="PillarNW" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.25, -17)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/PillarNW"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/PillarNW"]
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="Cap" type="MeshInstance3D" parent="World/PillarNW" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+mesh = SubResource("CylinderMesh_pillar_cap")
+
+[node name="PillarSE" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.25, 17)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/PillarSE"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/PillarSE"]
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="Cap" type="MeshInstance3D" parent="World/PillarSE" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+mesh = SubResource("CylinderMesh_pillar_cap")
+
+[node name="PillarSW" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 3.25, 17)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/PillarSW"]
+shape = SubResource("CylinderShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/PillarSW"]
+mesh = SubResource("CylinderMesh_pillar")
+
+[node name="Cap" type="MeshInstance3D" parent="World/PillarSW" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+mesh = SubResource("CylinderMesh_pillar_cap")
+
+[node name="Floaters" type="Node3D" parent="World"]
+
+[node name="F0" type="MeshInstance3D" parent="World/Floaters" groups=["env_neon"]]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, -7, 5.5, -10)
+mesh = SubResource("BoxMesh_floater")
+
+[node name="F1" type="MeshInstance3D" parent="World/Floaters" groups=["env_neon"]]
+transform = Transform3D(0.707, 0, 0.707, 0, 1, 0, -0.707, 0, 0.707, 7, 6.2, -11)
+mesh = SubResource("BoxMesh_floater")
+
+[node name="F2" type="MeshInstance3D" parent="World/Floaters" groups=["env_neon"]]
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -10, 4.7, 6)
+mesh = SubResource("BoxMesh_floater")
+
+[node name="F3" type="MeshInstance3D" parent="World/Floaters" groups=["env_neon"]]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 11, 5.0, 5)
+mesh = SubResource("BoxMesh_floater")
+
+[node name="F4" type="MeshInstance3D" parent="World/Floaters" groups=["env_neon"]]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 0, 7.0, -14)
+mesh = SubResource("BoxMesh_floater")
+
+[node name="F5" type="MeshInstance3D" parent="World/Floaters" groups=["env_neon"]]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 0, 6.5, 14)
+mesh = SubResource("BoxMesh_floater")
+
+[node name="Branch" type="StaticBody3D" parent="." groups=["branch", "env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_branch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch"]
+shape = SubResource("CylinderShape3D_branch")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="Branch"]
+mesh = SubResource("CylinderMesh_branch")
+
+[node name="BranchLight" type="OmniLight3D" parent="Branch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="InteractArea" type="Area3D" parent="Branch"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="SpawnerZombiegirl" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Zombiegirl W Kurniawan.fbx"
+hp = 50
+damage = 12
+move_speed = 2.7
+
+[node name="P0" type="Marker3D" parent="SpawnerZombiegirl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.1, -8)
+
+[node name="SpawnerYaku" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Yaku J Ignite.fbx"
+hp = 70
+damage = 14
+move_speed = 3.2
+
+[node name="P0" type="Marker3D" parent="SpawnerYaku"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.1, -8)
+
+[node name="SpawnerSurvivor" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Survivor A Lusth.fbx"
+hp = 65
+damage = 13
+move_speed = 2.9
+
+[node name="P0" type="Marker3D" parent="SpawnerSurvivor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.1, -14)
+
+[node name="SpawnerHulk" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Pumpkinhulk L Shaw.fbx"
+hp = 130
+damage = 22
+move_speed = 1.9
+zombie_palette = {
+"outline_thickness": 0.022,
+}
+
+[node name="P0" type="Marker3D" parent="SpawnerHulk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -16)
+
+[node name="PortalToCitadel" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.0, 0)
+destination_scene = "res://scenes/Citadel.tscn"
+prompt_text = "[ E ]  Enter the Citadel"
+
+[node name="PortalToCauseway" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.0, 0)
+destination_scene = "res://scenes/Causeway.tscn"
+prompt_text = "[ E ]  Cross the Causeway"
+
+[node name="PortalToCathedral" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, -8)
+destination_scene = "res://scenes/Cathedral.tscn"
+prompt_text = "[ E ]  Ascend the Cathedral"
+
+[node name="HealOrb1" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.0, 12)
+
+[node name="HealOrb2" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.0, 12)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_over")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_up")]
+
+[node name="PortalToCrypt" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 8)
+destination_scene = "res://scenes/Crypt.tscn"
+prompt_text = "[ E ]  Descend to the Crypt"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 4)

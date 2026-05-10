@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://crystal_root"]
+
+[ext_resource type="Script" path="res://scripts/crystal.gd" id="1_crystal"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_c"]
+size = Vector3(1.0, 2.6, 1.0)
+left_to_right = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c"]
+shading_mode = 0
+albedo_color = Color(1.4, 1.05, 0.50, 1)
+emission_enabled = true
+emission = Color(1.5, 1.05, 0.45, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c"]
+size = Vector3(1.0, 2.6, 1.0)
+
+[node name="Crystal" type="StaticBody3D" groups=["crystal"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_crystal")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("PrismMesh_c")
+material_override = SubResource("StandardMaterial3D_c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_c")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_c")

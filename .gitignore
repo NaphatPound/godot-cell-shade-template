@@ -1,0 +1,14 @@
+# Godot 4+ engine cache and import artifacts
+.godot/
+
+# Build outputs
+web_build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

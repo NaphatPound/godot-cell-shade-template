@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://ranged_zombie_root"]
+
+[ext_resource type="Script" path="res://scripts/ranged_zombie.gd" id="1_ranged"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_atk"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="RangedZombie" type="CharacterBody3D" groups=["zombie", "ranged_zombie"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_ranged")
+aggro_range = 22.0
+deaggro_range = 26.0
+attack_range = 0.0
+attack_cooldown = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_body")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+
+[node name="ModelContainer" type="Node3D" parent="."]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 1.2
+path_max_distance = 25.0
+avoidance_enabled = false
+
+[node name="AttackHitbox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackHitbox"]
+shape = SubResource("BoxShape3D_atk")

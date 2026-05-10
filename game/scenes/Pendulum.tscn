@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://pendulum_root"]
+
+[ext_resource type="Script" path="res://scripts/pendulum.gd" id="1_pend"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ball"]
+radius = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ball"]
+shading_mode = 0
+albedo_color = Color(0.18, 0.16, 0.20, 1)
+emission_enabled = true
+emission = Color(1.4, 0.32, 0.20, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_arm"]
+top_radius = 0.10
+bottom_radius = 0.10
+height = 8.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arm"]
+shading_mode = 0
+albedo_color = Color(0.32, 0.30, 0.36, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hurt"]
+radius = 1.25
+
+[node name="Pendulum" type="AnimatableBody3D" groups=["pendulum"]]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_pend")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_ball")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_ball")
+material_override = SubResource("StandardMaterial3D_ball")
+
+[node name="ArmMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+mesh = SubResource("CylinderMesh_arm")
+material_override = SubResource("StandardMaterial3D_arm")
+
+[node name="HurtArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtArea"]
+shape = SubResource("SphereShape3D_hurt")

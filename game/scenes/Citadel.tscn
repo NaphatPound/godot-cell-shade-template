@@ -1,0 +1,300 @@
+[gd_scene load_steps=25 format=3 uid="uid://citadel_main"]
+
+[ext_resource type="PackedScene" uid="uid://btemplate_player" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://zombie_root" path="res://scenes/Zombie.tscn" id="2_zombie"]
+[ext_resource type="PackedScene" uid="uid://hud_canvas" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://scripts/branch.gd" id="5_branch"]
+[ext_resource type="Script" path="res://scripts/zombie_spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" uid="uid://pause_menu" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://portal_root" path="res://scenes/Portal.tscn" id="8_portal"]
+[ext_resource type="PackedScene" uid="uid://game_over" path="res://scenes/GameOver.tscn" id="9_over"]
+[ext_resource type="PackedScene" uid="uid://heal_orb" path="res://scenes/HealOrb.tscn" id="10_orb"]
+[ext_resource type="PackedScene" uid="uid://upgrade_menu" path="res://scenes/UpgradeMenu.tscn" id="11_up"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.005, 0.005, 0.01, 1)
+sky_horizon_color = Color(0.18, 0.10, 0.04, 1)
+ground_horizon_color = Color(0.04, 0.03, 0.02, 1)
+ground_bottom_color = Color(0.005, 0.005, 0.01, 1)
+sun_angle_max = 22.0
+sun_curve = 0.30
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.10, 0.08, 0.18, 1)
+ambient_light_energy = 0.30
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.06, 0.04, 0.10, 1)
+fog_light_energy = 0.5
+fog_density = 0.018
+glow_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(56, 0.4, 56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(56, 0.4, 56)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dais"]
+size = Vector3(20, 0.6, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dais"]
+size = Vector3(20, 0.6, 20)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_step"]
+size = Vector3(22, 0.3, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_step"]
+size = Vector3(22, 0.3, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_obelisk"]
+size = Vector3(1.2, 9, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_obelisk"]
+size = Vector3(1.2, 9, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_archway"]
+size = Vector3(8, 0.8, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_archway"]
+size = Vector3(8, 0.8, 1.0)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_branch"]
+radius = 0.4
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_branch"]
+top_radius = 0.05
+bottom_radius = 0.5
+height = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[node name="Citadel" type="Node3D"]
+script = ExtResource("4_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.78801, -0.4924, 0.36732, 0, 0.59817, 0.80138, -0.61566, -0.6315, 0.47133, 4, 18, 4)
+light_energy = 0.7
+light_color = Color(1, 0.78, 0.55, 1)
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="Dais" type="StaticBody3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Dais"]
+shape = SubResource("BoxShape3D_dais")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Dais"]
+mesh = SubResource("BoxMesh_dais")
+
+[node name="StepN" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -10.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/StepN"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/StepN"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="StepS" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 10.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/StepS"]
+shape = SubResource("BoxShape3D_step")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/StepS"]
+mesh = SubResource("BoxMesh_step")
+
+[node name="ObeliskNW" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.5, -8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ObeliskNW"]
+shape = SubResource("BoxShape3D_obelisk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ObeliskNW"]
+mesh = SubResource("BoxMesh_obelisk")
+
+[node name="ObeliskNE" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, -8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ObeliskNE"]
+shape = SubResource("BoxShape3D_obelisk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ObeliskNE"]
+mesh = SubResource("BoxMesh_obelisk")
+
+[node name="ObeliskSW" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 4.5, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ObeliskSW"]
+shape = SubResource("BoxShape3D_obelisk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ObeliskSW"]
+mesh = SubResource("BoxMesh_obelisk")
+
+[node name="ObeliskSE" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ObeliskSE"]
+shape = SubResource("BoxShape3D_obelisk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ObeliskSE"]
+mesh = SubResource("BoxMesh_obelisk")
+
+[node name="ArchwayN" type="StaticBody3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.4, -8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ArchwayN"]
+shape = SubResource("BoxShape3D_archway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ArchwayN"]
+mesh = SubResource("BoxMesh_archway")
+
+[node name="ArchwayS" type="StaticBody3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.4, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ArchwayS"]
+shape = SubResource("BoxShape3D_archway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ArchwayS"]
+mesh = SubResource("BoxMesh_archway")
+
+[node name="Branch" type="StaticBody3D" parent="." groups=["branch", "env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2.85, 0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_branch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch"]
+shape = SubResource("CylinderShape3D_branch")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="Branch"]
+mesh = SubResource("CylinderMesh_branch")
+
+[node name="BranchLight" type="OmniLight3D" parent="Branch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="InteractArea" type="Area3D" parent="Branch"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="PortalBack" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.65, 0)
+destination_scene = "res://scenes/Main.tscn"
+prompt_text = "[ E ]  Return to Bastion"
+
+[node name="SpawnerWar" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Warzombie F Pedroso.fbx"
+hp = 90
+damage = 18
+move_speed = 2.4
+
+[node name="P0" type="Marker3D" parent="SpawnerWar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -10)
+
+[node name="SpawnerSurvivor" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Survivor A Lusth.fbx"
+hp = 65
+damage = 13
+move_speed = 3.0
+
+[node name="P0" type="Marker3D" parent="SpawnerSurvivor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.85, 7)
+
+[node name="P1" type="Marker3D" parent="SpawnerSurvivor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.85, 7)
+
+[node name="SpawnerHulk" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_zombie")
+fbx_path = "res://assets/zombies/Pumpkinhulk L Shaw.fbx"
+hp = 200
+damage = 28
+move_speed = 1.7
+zombie_palette = {
+"outline_thickness": 0.024,
+}
+
+[node name="P0" type="Marker3D" parent="SpawnerHulk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -2)
+
+[node name="PortalToSanctum" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -14)
+destination_scene = "res://scenes/Sanctum.tscn"
+prompt_text = "[ E ]  Descend to the Sanctum"
+requires_clear = true
+locked_text = "SEALED · cleanse the Citadel first"
+
+[node name="HealOrb1" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.65, 6)
+
+[node name="HealOrb2" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.65, 6)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_over")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_up")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.85, 0)

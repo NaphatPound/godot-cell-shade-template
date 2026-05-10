@@ -1,0 +1,198 @@
+[gd_scene load_steps=14 format=3 uid="uid://apex_main"]
+
+[ext_resource type="PackedScene" uid="uid://btemplate_player" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://boss_root" path="res://scenes/Boss.tscn" id="2_boss"]
+[ext_resource type="PackedScene" uid="uid://hud_canvas" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://scripts/branch.gd" id="5_branch"]
+[ext_resource type="Script" path="res://scripts/zombie_spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" uid="uid://pause_menu" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://portal_root" path="res://scenes/Portal.tscn" id="8_portal"]
+[ext_resource type="PackedScene" uid="uid://game_over" path="res://scenes/GameOver.tscn" id="9_over"]
+[ext_resource type="PackedScene" uid="uid://heal_orb" path="res://scenes/HealOrb.tscn" id="10_orb"]
+[ext_resource type="PackedScene" uid="uid://upgrade_menu" path="res://scenes/UpgradeMenu.tscn" id="11_up"]
+[ext_resource type="Script" path="res://scripts/storm_zone.gd" id="12_storm"]
+[ext_resource type="Script" path="res://scripts/antigrav_zone.gd" id="13_anti"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.78, 0.10, 0.06, 1)
+ground_horizon_color = Color(0.06, 0.02, 0.02, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.32, 0.10, 0.08, 1)
+ambient_light_energy = 0.30
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.18, 0.06, 0.04, 1)
+fog_light_energy = 0.85
+fog_density = 0.038
+glow_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_floor"]
+radius = 14.0
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_floor"]
+top_radius = 14.0
+bottom_radius = 14.0
+height = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_outerring"]
+inner_radius = 13.5
+outer_radius = 14.0
+ring_segments = 96
+
+[sub_resource type="TorusMesh" id="TorusMesh_innerring"]
+inner_radius = 4.0
+outer_radius = 4.4
+ring_segments = 64
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anti"]
+size = Vector3(26, 11.0, 26)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_branch"]
+radius = 0.4
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_branch"]
+top_radius = 0.05
+bottom_radius = 0.5
+height = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[node name="Apex" type="Node3D"]
+script = ExtResource("4_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 0, 22, 0)
+light_energy = 0.45
+light_color = Color(1.40, 0.42, 0.20, 1)
+shadow_enabled = false
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Floor"]
+shape = SubResource("CylinderShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Floor"]
+mesh = SubResource("CylinderMesh_floor")
+
+[node name="OuterRing" type="MeshInstance3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TorusMesh_outerring")
+
+[node name="InnerRing" type="MeshInstance3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TorusMesh_innerring")
+
+[node name="HellLight" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+light_color = Color(1.50, 0.32, 0.10, 1)
+light_energy = 3.4
+omni_range = 20.0
+
+[node name="StormZone" type="Node3D" parent="."]
+script = ExtResource("12_storm")
+strike_interval = 5.5
+radius = 12.0
+damage = 25
+bolt_radius = 2.0
+telegraph_duration = 0.95
+
+[node name="AntigravZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+script = ExtResource("13_anti")
+on_period = 1.8
+off_period = 5.5
+lift_force = 22.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AntigravZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7, 0)
+shape = SubResource("BoxShape3D_anti")
+
+[node name="SpawnerApexBoss" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_boss")
+fbx_path = "res://assets/zombies/Pumpkinhulk L Shaw.fbx"
+hp = 800
+damage = 50
+move_speed = 2.1
+zombie_palette = {
+"outline_thickness": 0.040,
+}
+
+[node name="P0" type="Marker3D" parent="SpawnerApexBoss"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Branch" type="StaticBody3D" parent="." groups=["branch", "env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.45, -12)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_branch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch"]
+shape = SubResource("CylinderShape3D_branch")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="Branch"]
+mesh = SubResource("CylinderMesh_branch")
+
+[node name="BranchLight" type="OmniLight3D" parent="Branch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="InteractArea" type="Area3D" parent="Branch"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="PortalToBastion" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.0, 12)
+destination_scene = "res://scenes/Main.tscn"
+prompt_text = "[ E ]  Step beyond the Apex"
+requires_clear = true
+locked_text = "SEALED · break the apex"
+
+[node name="HealOrb1" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.0, 12)
+
+[node name="HealOrb2" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.0, -12)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_over")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_up")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.0, -12)

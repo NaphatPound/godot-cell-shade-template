@@ -1,0 +1,332 @@
+[gd_scene load_steps=3 format=3 uid="uid://hud_canvas"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/minimap.gd" id="2_mm"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ExhaustVignette" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 0.3, 0.3, 0)
+mouse_filter = 2
+
+[node name="DamageArrow" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+text = "▲"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1.4, 0.30, 0.30, 0)
+theme_override_font_sizes/font_size = 32
+mouse_filter = 2
+
+[node name="RelicGlyphs" type="HBoxContainer" parent="Root"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -28.0
+offset_right = -24.0
+offset_bottom = -8.0
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="HPBar" type="ProgressBar" parent="Root"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 320.0
+offset_bottom = 48.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+modulate = Color(1, 0.4, 0.4, 1)
+
+[node name="StaminaBar" type="ProgressBar" parent="Root"]
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 320.0
+offset_bottom = 72.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+modulate = Color(0.4, 0.85, 0.55, 1)
+
+[node name="ResolveLabel" type="Label" parent="Root"]
+offset_left = 24.0
+offset_top = 80.0
+offset_right = 360.0
+offset_bottom = 110.0
+text = "RESOLVE  ▱▱▱▱▱ 0/5"
+modulate = Color(1, 0.85, 0.4, 1)
+
+[node name="MiniMap" type="Control" parent="Root"]
+offset_left = 24.0
+offset_top = 120.0
+offset_right = 196.0
+offset_bottom = 292.0
+mouse_filter = 2
+script = ExtResource("2_mm")
+
+[node name="RunesLabel" type="Label" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 56.0
+text = "✦  RUNES  0"
+horizontal_alignment = 2
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="TimerLabel" type="Label" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 56.0
+offset_right = -24.0
+offset_bottom = 80.0
+text = "00:00.00"
+horizontal_alignment = 2
+modulate = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="BestLabel" type="Label" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 76.0
+offset_right = -24.0
+offset_bottom = 100.0
+text = ""
+horizontal_alignment = 2
+modulate = Color(0.55, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Toast" type="Label" parent="Root"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_top = 110.0
+offset_right = -24.0
+offset_bottom = 156.0
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+modulate = Color(1, 0.85, 0.4, 0)
+theme_override_font_sizes/font_size = 20
+
+[node name="InteractLabel" type="Label" parent="Root"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = -90.0
+text = "[ E ]  Rest at Branch"
+horizontal_alignment = 1
+modulate = Color(1, 0.95, 0.6, 1)
+
+[node name="SlipLabel" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 100.0
+offset_right = 80.0
+offset_bottom = 124.0
+text = "ICE  ❄"
+horizontal_alignment = 1
+modulate = Color(0.55, 0.95, 1.30, 0)
+theme_override_font_sizes/font_size = 18
+mouse_filter = 2
+
+[node name="RepriseLabel" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 60.0
+offset_right = 80.0
+offset_bottom = 84.0
+text = "REPRISE  ↑"
+horizontal_alignment = 1
+modulate = Color(0.55, 1.0, 0.65, 0)
+theme_override_font_sizes/font_size = 18
+mouse_filter = 2
+
+[node name="LockReticle" type="Label" parent="Root"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+text = "◇"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1.4, 0.40, 0.40, 0)
+theme_override_font_sizes/font_size = 28
+mouse_filter = 2
+
+[node name="LockLabel" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 30.0
+offset_right = 60.0
+offset_bottom = 50.0
+text = "● LOCKED"
+horizontal_alignment = 1
+modulate = Color(1, 0.4, 0.4, 1)
+
+[node name="WrathLabel" type="Label" parent="Root"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -76.0
+offset_right = -24.0
+offset_bottom = -52.0
+text = ""
+horizontal_alignment = 2
+modulate = Color(1.4, 0.55, 0.30, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="StreakLabel" type="Label" parent="Root"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -52.0
+offset_right = -24.0
+offset_bottom = -28.0
+text = ""
+horizontal_alignment = 2
+modulate = Color(1.0, 0.78, 0.32, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="LoadoutLabel" type="Label" parent="Root"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -52.0
+offset_right = 360.0
+offset_bottom = -28.0
+text = "Standard  ·  Arrisa"
+modulate = Color(0.6, 0.7, 0.85, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="DeadLabel" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "YOU DIED
+Find a Branch to recover"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95, 0.2, 0.2, 1)
+
+[node name="BossPanel" type="Control" parent="Root"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 24.0
+offset_right = 260.0
+offset_bottom = 90.0
+mouse_filter = 2
+
+[node name="BossName" type="Label" parent="Root/BossPanel"]
+anchor_right = 1.0
+offset_bottom = 26.0
+text = "Pumpkinhulk · Warden of the Sanctum"
+horizontal_alignment = 1
+modulate = Color(1, 0.85, 0.4, 1)
+
+[node name="BossBar" type="ProgressBar" parent="Root/BossPanel"]
+offset_top = 30.0
+offset_right = 520.0
+offset_bottom = 56.0
+max_value = 100.0
+value = 100.0
+show_percentage = false
+modulate = Color(1, 0.4, 0.35, 1)
+
+[node name="BossIntro" type="Label" parent="Root"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -40.0
+offset_right = 480.0
+offset_bottom = 80.0
+text = "WARDEN OF THE SANCTUM"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 0.78, 0.32, 1)
+theme_override_font_sizes/font_size = 56
+
+[node name="TutorialPanel" type="Control" parent="Root"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -180.0
+offset_right = 310.0
+offset_bottom = -130.0
+mouse_filter = 2
+
+[node name="TutorialLabel" type="Label" parent="Root/TutorialPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "WASD move ·  Mouse look ·  Shift sprint ·  Space jump ·  LMB attack ·  LMB mid-air → SLAM ·  RMB heavy ·  Ctrl dodge ·  Tab lock-on ·  E interact ·  Esc pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+modulate = Color(0.85, 0.85, 0.95, 0.9)

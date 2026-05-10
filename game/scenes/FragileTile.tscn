@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://fragile_tile"]
+
+[ext_resource type="Script" path="res://scripts/fragile_tile.gd" id="1_ft"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ft"]
+size = Vector3(3.0, 0.4, 3.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ft"]
+size = Vector3(3.0, 0.4, 3.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ft"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.85, 0.92, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ft_area"]
+size = Vector3(3.0, 1.6, 3.0)
+
+[node name="FragileTile" type="StaticBody3D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_ft")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_ft")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_ft")
+material_override = SubResource("StandardMaterial3D_ft")
+
+[node name="Area" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_ft_area")

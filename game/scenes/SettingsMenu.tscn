@@ -1,0 +1,297 @@
+[gd_scene load_steps=8 format=3 uid="uid://settings_menu"]
+
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="1_set"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_prev"]
+radius = 0.55
+height = 1.10
+radial_segments = 32
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prev"]
+albedo_color = Color(0.85, 0.62, 0.45, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_prevfloor"]
+size = Vector3(3.0, 0.10, 3.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prevfloor"]
+albedo_color = Color(0.30, 0.32, 0.42, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_prev"]
+sky_top_color = Color(0.10, 0.12, 0.20, 1)
+sky_horizon_color = Color(0.32, 0.32, 0.42, 1)
+
+[sub_resource type="Sky" id="Sky_prev"]
+sky_material = SubResource("ProceduralSkyMaterial_prev")
+
+[sub_resource type="Environment" id="Environment_prev"]
+background_mode = 2
+sky = SubResource("Sky_prev")
+ambient_light_source = 3
+ambient_light_color = Color(0.55, 0.55, 0.65, 1)
+ambient_light_energy = 0.35
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.05, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SettingsMenu" type="CanvasLayer" groups=["settings_menu"]]
+layer = 13
+script = ExtResource("1_set")
+
+[node name="Root" type="Control" parent="."]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dimmer" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 0
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -240.0
+offset_right = 300.0
+offset_bottom = 240.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="V" type="VBoxContainer" parent="Root/Panel"]
+custom_minimum_size = Vector2(0, 280)
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Panel/V"]
+text = "SETTINGS"
+horizontal_alignment = 1
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="SensRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/Panel/V/SensRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Mouse sensitivity"
+
+[node name="Slider" type="HSlider" parent="Root/Panel/V/SensRow"]
+size_flags_horizontal = 3
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+value = 1.0
+
+[node name="Value" type="Label" parent="Root/Panel/V/SensRow"]
+custom_minimum_size = Vector2(80, 0)
+text = "1.00x"
+horizontal_alignment = 2
+
+[node name="VolRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/Panel/V/VolRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Master volume"
+
+[node name="Slider" type="HSlider" parent="Root/Panel/V/VolRow"]
+size_flags_horizontal = 3
+min_value = -40.0
+max_value = 6.0
+step = 0.5
+value = -6.0
+
+[node name="Value" type="Label" parent="Root/Panel/V/VolRow"]
+custom_minimum_size = Vector2(80, 0)
+text = "-6.0 dB"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/Panel/V/MusicRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Ambient music"
+
+[node name="Toggle" type="CheckButton" parent="Root/Panel/V/MusicRow"]
+text = "On"
+button_pressed = true
+
+[node name="Slider" type="HSlider" parent="Root/Panel/V/MusicRow"]
+size_flags_horizontal = 3
+min_value = -40.0
+max_value = 0.0
+step = 0.5
+value = -16.0
+
+[node name="Value" type="Label" parent="Root/Panel/V/MusicRow"]
+custom_minimum_size = Vector2(80, 0)
+text = "-16.0 dB"
+horizontal_alignment = 2
+
+[node name="ChimeRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/Panel/V/ChimeRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Combo chime"
+
+[node name="Slider" type="HSlider" parent="Root/Panel/V/ChimeRow"]
+size_flags_horizontal = 3
+min_value = -40.0
+max_value = 6.0
+step = 0.5
+value = -2.0
+
+[node name="Value" type="Label" parent="Root/Panel/V/ChimeRow"]
+custom_minimum_size = Vector2(80, 0)
+text = "-2.0 dB"
+horizontal_alignment = 2
+
+[node name="ColorBlindRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/Panel/V/ColorBlindRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Color-blind palette"
+
+[node name="Toggle" type="CheckButton" parent="Root/Panel/V/ColorBlindRow"]
+text = "swap reds → magenta / amber"
+
+[node name="PreviewRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 160)
+theme_override_constants/separation = 12
+
+[node name="PreviewLabel" type="Label" parent="Root/Panel/V/PreviewRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Cel preview
+(updates live)"
+modulate = Color(0.85, 0.85, 1.0, 1)
+
+[node name="PreviewBox" type="SubViewportContainer" parent="Root/Panel/V/PreviewRow"]
+custom_minimum_size = Vector2(0, 160)
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Root/Panel/V/PreviewRow/PreviewBox"]
+handle_input_locally = false
+size = Vector2i(360, 160)
+render_target_update_mode = 4
+
+[node name="WorldEnv" type="WorldEnvironment" parent="Root/Panel/V/PreviewRow/PreviewBox/SubViewport"]
+environment = SubResource("Environment_prev")
+
+[node name="DirLight" type="DirectionalLight3D" parent="Root/Panel/V/PreviewRow/PreviewBox/SubViewport"]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 0, 4, 0)
+light_energy = 0.85
+shadow_enabled = false
+
+[node name="Camera3D" type="Camera3D" parent="Root/Panel/V/PreviewRow/PreviewBox/SubViewport"]
+transform = Transform3D(0.92, 0, -0.39, -0.10, 0.97, -0.23, 0.38, 0.25, 0.89, 1.6, 1.5, 2.4)
+fov = 50.0
+
+[node name="PreviewSphere" type="MeshInstance3D" parent="Root/Panel/V/PreviewRow/PreviewBox/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("SphereMesh_prev")
+material_override = SubResource("StandardMaterial3D_prev")
+
+[node name="PreviewFloor" type="MeshInstance3D" parent="Root/Panel/V/PreviewRow/PreviewBox/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("BoxMesh_prevfloor")
+material_override = SubResource("StandardMaterial3D_prevfloor")
+
+[node name="OutlineRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Root/Panel/V/OutlineRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Cel outline"
+
+[node name="Off" type="Button" parent="Root/Panel/V/OutlineRow"]
+size_flags_horizontal = 3
+text = "Off"
+
+[node name="Thin" type="Button" parent="Root/Panel/V/OutlineRow"]
+size_flags_horizontal = 3
+text = "Thin"
+
+[node name="Standard" type="Button" parent="Root/Panel/V/OutlineRow"]
+size_flags_horizontal = 3
+text = "Standard"
+
+[node name="Bold" type="Button" parent="Root/Panel/V/OutlineRow"]
+size_flags_horizontal = 3
+text = "Bold"
+
+[node name="LightingRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Root/Panel/V/LightingRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Cel lighting"
+
+[node name="Soft" type="Button" parent="Root/Panel/V/LightingRow"]
+size_flags_horizontal = 3
+text = "Soft"
+
+[node name="Standard" type="Button" parent="Root/Panel/V/LightingRow"]
+size_flags_horizontal = 3
+text = "Standard"
+
+[node name="Hard" type="Button" parent="Root/Panel/V/LightingRow"]
+size_flags_horizontal = 3
+text = "Hard"
+
+[node name="DifficultyRow" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Root/Panel/V/DifficultyRow"]
+custom_minimum_size = Vector2(180, 0)
+text = "Difficulty"
+
+[node name="Easy" type="Button" parent="Root/Panel/V/DifficultyRow"]
+size_flags_horizontal = 3
+text = "Easy"
+
+[node name="Standard" type="Button" parent="Root/Panel/V/DifficultyRow"]
+size_flags_horizontal = 3
+text = "Standard"
+
+[node name="Cruel" type="Button" parent="Root/Panel/V/DifficultyRow"]
+size_flags_horizontal = 3
+text = "Cruel"
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 44)
+theme_override_constants/separation = 12
+
+[node name="TestSound" type="Button" parent="Root/Panel/V/Buttons"]
+size_flags_horizontal = 3
+text = "Test Sound"
+
+[node name="Done" type="Button" parent="Root/Panel/V/Buttons"]
+size_flags_horizontal = 3
+text = "Close  (Esc)"

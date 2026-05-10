@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://heal_patch"]
+
+[ext_resource type="Script" path="res://scripts/heal_patch.gd" id="1_hp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_p"]
+radius = 1.6
+height = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_p"]
+top_radius = 1.6
+bottom_radius = 1.6
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(0.55, 1.10, 0.65, 0.55)
+emission_enabled = true
+emission = Color(0.45, 1.20, 0.55, 1)
+emission_energy_multiplier = 1.6
+
+[node name="HealPatch" type="Area3D" groups=["env_gold"]]
+script = ExtResource("1_hp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_p")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_p")
+material_override = SubResource("StandardMaterial3D_p")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+light_color = Color(0.55, 1.20, 0.55, 1)
+light_energy = 1.4
+omni_range = 4.0

@@ -1,0 +1,121 @@
+[gd_scene load_steps=3 format=3 uid="uid://upgrade_menu"]
+
+[ext_resource type="Script" path="res://scripts/upgrade_menu.gd" id="1_up"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.05, 0.05, 0.09, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="UpgradeMenu" type="CanvasLayer" groups=["upgrade_menu"]]
+layer = 11
+script = ExtResource("1_up")
+
+[node name="Root" type="Control" parent="."]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dimmer" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 0
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -370.0
+offset_right = 300.0
+offset_bottom = 370.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="V" type="VBoxContainer" parent="Root/Panel"]
+custom_minimum_size = Vector2(0, 340)
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 36)
+
+[node name="Title" type="Label" parent="Root/Panel/V/Header"]
+size_flags_horizontal = 3
+text = "BRANCH · spend runes"
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Runes" type="Label" parent="Root/Panel/V/Header"]
+text = "✦  RUNES  0"
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Buttons" type="VBoxContainer" parent="Root/Panel/V"]
+custom_minimum_size = Vector2(0, 240)
+theme_override_constants/separation = 10
+
+[node name="HP" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+text = "+25 MAX HP   Lv 0 → 1   cost 30"
+
+[node name="DMG" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+text = "+6 ATTACK DMG   Lv 0 → 1   cost 30"
+
+[node name="STA" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+text = "+20 MAX STAMINA   Lv 0 → 1   cost 30"
+
+[node name="TraderHeader" type="Label" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 24)
+text = "— trader · one-shot consumables —"
+horizontal_alignment = 1
+modulate = Color(0.65, 0.95, 0.85, 1)
+
+[node name="HpPotion" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Full Heal             cost 25"
+
+[node name="StaminaPotion" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Full Stamina          cost 15"
+
+[node name="ResolveSpark" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Resolve Spark  +1     cost 12"
+
+[node name="EmberOfWrath" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Ember of Wrath  +35%% DMG · 60s    cost 40"
+
+[node name="FragmentOfSync" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Fragment of Sync  2x RESOLVE · 60s    cost 35"
+
+[node name="AetherVeil" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Aether Veil  2x i-frames · 60s    cost 30"
+
+[node name="MarrowDraught" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Marrow Draught  -40%% stamina · 60s    cost 25"
+
+[node name="RuneCatalyst" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 36)
+text = "Rune Catalyst  2x runes · next 5 kills    cost 50"
+
+[node name="Done" type="Button" parent="Root/Panel/V/Buttons"]
+custom_minimum_size = Vector2(0, 44)
+text = "Leave Branch  (E / Esc)"

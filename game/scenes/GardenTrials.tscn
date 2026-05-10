@@ -1,0 +1,209 @@
+[gd_scene load_steps=18 format=3 uid="uid://garden_trials"]
+
+[ext_resource type="PackedScene" uid="uid://btemplate_player" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://zombie_root" path="res://scenes/Zombie.tscn" id="2_zombie"]
+[ext_resource type="PackedScene" uid="uid://boss_root" path="res://scenes/Boss.tscn" id="2b_boss"]
+[ext_resource type="PackedScene" uid="uid://hud_canvas" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://scripts/branch.gd" id="5_branch"]
+[ext_resource type="Script" path="res://scripts/wave_director.gd" id="6_waves"]
+[ext_resource type="PackedScene" uid="uid://pause_menu" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://portal_root" path="res://scenes/Portal.tscn" id="8_portal"]
+[ext_resource type="PackedScene" uid="uid://game_over" path="res://scenes/GameOver.tscn" id="9_over"]
+[ext_resource type="PackedScene" uid="uid://heal_orb" path="res://scenes/HealOrb.tscn" id="10_orb"]
+[ext_resource type="PackedScene" uid="uid://upgrade_menu" path="res://scenes/UpgradeMenu.tscn" id="11_up"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.05, 0.08, 0.18, 1)
+sky_horizon_color = Color(0.62, 0.42, 0.18, 1)
+ground_horizon_color = Color(0.20, 0.18, 0.12, 1)
+ground_bottom_color = Color(0.04, 0.04, 0.06, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.34, 0.30, 0.32, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.28, 0.20, 0.14, 1)
+fog_light_energy = 0.55
+fog_density = 0.012
+glow_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lawn"]
+size = Vector3(48, 0.4, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lawn"]
+size = Vector3(48, 0.4, 48)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dais"]
+radius = 7.0
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dais"]
+top_radius = 7.0
+bottom_radius = 7.0
+height = 0.5
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 6.5
+outer_radius = 7.0
+ring_segments = 64
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_branch"]
+radius = 0.4
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_branch"]
+top_radius = 0.05
+bottom_radius = 0.5
+height = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[node name="GardenTrials" type="Node3D"]
+script = ExtResource("4_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.85355, -0.35355, 0.38268, 0, 0.73369, 0.6794, -0.52125, -0.58, 0.62686, 6, 18, 6)
+light_energy = 0.95
+light_color = Color(1, 0.85, 0.55, 1)
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Lawn" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Lawn"]
+shape = SubResource("BoxShape3D_lawn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Lawn"]
+mesh = SubResource("BoxMesh_lawn")
+
+[node name="Dais" type="StaticBody3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Dais"]
+shape = SubResource("CylinderShape3D_dais")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Dais"]
+mesh = SubResource("CylinderMesh_dais")
+
+[node name="Ring" type="MeshInstance3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("TorusMesh_ring")
+
+[node name="ArenaLightN" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -14)
+light_color = Color(1.4, 0.95, 0.45, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="ArenaLightS" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 14)
+light_color = Color(1.4, 0.95, 0.45, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="SpawnCenter" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="WaveDirector" type="Node3D" parent="."]
+script = ExtResource("6_waves")
+zombie_scene = ExtResource("2_zombie")
+boss_scene = ExtResource("2b_boss")
+spawn_center_path = NodePath("../SpawnCenter")
+spawn_radius = 13.0
+inter_wave_delay = 2.5
+waves = [{
+"count": 5,
+"fbx_path": "res://assets/zombies/Zombiegirl W Kurniawan.fbx",
+"hp": 50,
+"damage": 12,
+"move_speed": 2.8,
+}, {
+"count": 4,
+"fbx_path": "res://assets/zombies/Survivor A Lusth.fbx",
+"hp": 70,
+"damage": 14,
+"move_speed": 2.9,
+}, {
+"count": 3,
+"fbx_path": "res://assets/zombies/Warzombie F Pedroso.fbx",
+"hp": 100,
+"damage": 18,
+"move_speed": 2.4,
+}]
+boss_config = {
+"fbx_path": "res://assets/zombies/Skeletonzombie T Avelange.fbx",
+"hp": 240,
+"damage": 24,
+"move_speed": 3.4,
+}
+
+[node name="Branch" type="StaticBody3D" parent="." groups=["branch", "env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2.45, 0)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_branch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch"]
+shape = SubResource("CylinderShape3D_branch")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="Branch"]
+mesh = SubResource("CylinderMesh_branch")
+
+[node name="BranchLight" type="OmniLight3D" parent="Branch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="InteractArea" type="Area3D" parent="Branch"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="PortalToBastion" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.0, 0)
+destination_scene = "res://scenes/Main.tscn"
+prompt_text = "[ E ]  Return to Bastion"
+requires_clear = true
+locked_text = "SEALED · clear all 3 waves + the Warden"
+
+[node name="HealOrb1" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.0, -14)
+
+[node name="HealOrb2" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.0, 14)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_over")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_up")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.0, 0)

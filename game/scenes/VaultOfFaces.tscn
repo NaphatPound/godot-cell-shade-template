@@ -1,0 +1,255 @@
+[gd_scene load_steps=14 format=3 uid="uid://vault_of_faces"]
+
+[ext_resource type="PackedScene" uid="uid://btemplate_player" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://mirror_zombie" path="res://scenes/MirrorZombie.tscn" id="2_mirror"]
+[ext_resource type="PackedScene" uid="uid://hud_canvas" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://scripts/branch.gd" id="5_branch"]
+[ext_resource type="Script" path="res://scripts/zombie_spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" uid="uid://pause_menu" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://portal_root" path="res://scenes/Portal.tscn" id="8_portal"]
+[ext_resource type="PackedScene" uid="uid://game_over" path="res://scenes/GameOver.tscn" id="9_over"]
+[ext_resource type="PackedScene" uid="uid://heal_orb" path="res://scenes/HealOrb.tscn" id="10_orb"]
+[ext_resource type="PackedScene" uid="uid://upgrade_menu" path="res://scenes/UpgradeMenu.tscn" id="11_up"]
+[ext_resource type="PackedScene" uid="uid://relic_shrine" path="res://scenes/RelicShrine.tscn" id="12_shrine"]
+[ext_resource type="PackedScene" uid="uid://heal_patch" path="res://scenes/HealPatch.tscn" id="13_heal"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.05, 0.08, 0.18, 1)
+sky_horizon_color = Color(0.42, 0.55, 0.92, 1)
+ground_horizon_color = Color(0.18, 0.22, 0.30, 1)
+ground_bottom_color = Color(0.04, 0.05, 0.08, 1)
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.65, 0.75, 0.95, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.55, 0.70, 0.95, 1)
+fog_light_energy = 0.55
+fog_density = 0.018
+glow_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(10, 0.4, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(10, 0.4, 36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_panel"]
+size = Vector3(0.4, 6.0, 5.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_panel"]
+size = Vector3(0.4, 6.0, 5.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_panel"]
+shading_mode = 0
+albedo_color = Color(0.65, 0.78, 1.05, 1)
+emission_enabled = true
+emission = Color(0.55, 0.78, 1.40, 1)
+emission_energy_multiplier = 0.42
+metallic = 0.92
+roughness = 0.12
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_branch"]
+radius = 0.4
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_branch"]
+top_radius = 0.05
+bottom_radius = 0.5
+height = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[node name="VaultOfFaces" type="Node3D"]
+script = ExtResource("4_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 0, 22, 0)
+light_energy = 0.55
+light_color = Color(0.85, 0.92, 1.20, 1)
+shadow_enabled = false
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Floor"]
+shape = SubResource("BoxShape3D_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Floor"]
+mesh = SubResource("BoxMesh_floor")
+
+[node name="MirrorPanelE1" type="StaticBody3D" parent="World" groups=["env_frost"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.0, -10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MirrorPanelE1"]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/MirrorPanelE1"]
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_panel")
+
+[node name="MirrorPanelE2" type="StaticBody3D" parent="World" groups=["env_frost"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MirrorPanelE2"]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/MirrorPanelE2"]
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_panel")
+
+[node name="MirrorPanelE3" type="StaticBody3D" parent="World" groups=["env_frost"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 3.0, 10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MirrorPanelE3"]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/MirrorPanelE3"]
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_panel")
+
+[node name="MirrorPanelW1" type="StaticBody3D" parent="World" groups=["env_frost"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.0, -10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MirrorPanelW1"]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/MirrorPanelW1"]
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_panel")
+
+[node name="MirrorPanelW2" type="StaticBody3D" parent="World" groups=["env_frost"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MirrorPanelW2"]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/MirrorPanelW2"]
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_panel")
+
+[node name="MirrorPanelW3" type="StaticBody3D" parent="World" groups=["env_frost"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.0, 10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/MirrorPanelW3"]
+shape = SubResource("BoxShape3D_panel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/MirrorPanelW3"]
+mesh = SubResource("BoxMesh_panel")
+material_override = SubResource("StandardMaterial3D_panel")
+
+[node name="HallLight" type="OmniLight3D" parent="World"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+light_color = Color(0.78, 0.92, 1.40, 1)
+light_energy = 1.6
+omni_range = 22.0
+
+[node name="ShrineCenter" parent="." instance=ExtResource("12_shrine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+
+[node name="HealPatchN" parent="." instance=ExtResource("13_heal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, -14)
+
+[node name="HealPatchS" parent="." instance=ExtResource("13_heal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 14)
+
+[node name="SpawnerMirror" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2_mirror")
+fbx_path = "res://assets/zombies/Yaku J Ignite.fbx"
+hp = 110
+damage = 16
+move_speed = 2.6
+
+[node name="P0" type="Marker3D" parent="SpawnerMirror"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -7)
+
+[node name="P1" type="Marker3D" parent="SpawnerMirror"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 7)
+
+[node name="P2" type="Marker3D" parent="SpawnerMirror"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)
+
+[node name="P3" type="Marker3D" parent="SpawnerMirror"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 3)
+
+[node name="P4" type="Marker3D" parent="SpawnerMirror"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -13)
+
+[node name="P5" type="Marker3D" parent="SpawnerMirror"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 13)
+
+[node name="Branch" type="StaticBody3D" parent="." groups=["branch", "env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, -16)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_branch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch"]
+shape = SubResource("CylinderShape3D_branch")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="Branch"]
+mesh = SubResource("CylinderMesh_branch")
+
+[node name="BranchLight" type="OmniLight3D" parent="Branch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="InteractArea" type="Area3D" parent="Branch"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="PortalToBastion" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 16)
+destination_scene = "res://scenes/Main.tscn"
+prompt_text = "[ E ]  Step out of the Vault of Faces"
+requires_clear = true
+locked_text = "SEALED · break the reflections"
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_over")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_up")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -16)

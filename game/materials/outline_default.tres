@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://outline_default"]
+
+[ext_resource type="Shader" path="res://shaders/outline.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/outline_color = Color(0.04, 0.04, 0.05, 1)
+shader_parameter/outline_thickness = 0.012

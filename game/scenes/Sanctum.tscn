@@ -1,0 +1,257 @@
+[gd_scene load_steps=23 format=3 uid="uid://sanctum_main"]
+
+[ext_resource type="PackedScene" uid="uid://btemplate_player" path="res://scenes/Player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://zombie_root" path="res://scenes/Zombie.tscn" id="2_zombie"]
+[ext_resource type="PackedScene" uid="uid://boss_root" path="res://scenes/Boss.tscn" id="2b_boss"]
+[ext_resource type="PackedScene" uid="uid://hud_canvas" path="res://scenes/HUD.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/arena.gd" id="4_arena"]
+[ext_resource type="Script" path="res://scripts/branch.gd" id="5_branch"]
+[ext_resource type="Script" path="res://scripts/zombie_spawner.gd" id="6_spawner"]
+[ext_resource type="PackedScene" uid="uid://pause_menu" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://portal_root" path="res://scenes/Portal.tscn" id="8_portal"]
+[ext_resource type="PackedScene" uid="uid://game_over" path="res://scenes/GameOver.tscn" id="9_over"]
+[ext_resource type="PackedScene" uid="uid://heal_orb" path="res://scenes/HealOrb.tscn" id="10_orb"]
+[ext_resource type="PackedScene" uid="uid://upgrade_menu" path="res://scenes/UpgradeMenu.tscn" id="11_up"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.0, 0.0, 0.0, 1)
+sky_horizon_color = Color(0.30, 0.18, 0.06, 1)
+ground_horizon_color = Color(0.04, 0.02, 0.01, 1)
+ground_bottom_color = Color(0.0, 0.0, 0.0, 1)
+sun_angle_max = 18.0
+sun_curve = 0.25
+
+[sub_resource type="Sky" id="Sky_sky"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_env"]
+background_mode = 2
+sky = SubResource("Sky_sky")
+ambient_light_source = 3
+ambient_light_color = Color(0.15, 0.07, 0.05, 1)
+ambient_light_energy = 0.25
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.10, 0.05, 0.02, 1)
+fog_light_energy = 0.55
+fog_density = 0.030
+glow_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_arena"]
+radius = 14.0
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_arena"]
+top_radius = 14.0
+bottom_radius = 14.0
+height = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_arenaring"]
+inner_radius = 13.4
+outer_radius = 14.0
+ring_segments = 96
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brazier"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_brazier"]
+top_radius = 0.35
+bottom_radius = 0.45
+height = 1.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_flame"]
+radius = 0.45
+height = 0.95
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_branch"]
+radius = 0.4
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_branch"]
+top_radius = 0.05
+bottom_radius = 0.5
+height = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 3.0
+
+[node name="Sanctum" type="Node3D"]
+script = ExtResource("4_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_env")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 0, 18, 0)
+light_energy = 0.55
+light_color = Color(1, 0.78, 0.55, 1)
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="ArenaDisc" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/ArenaDisc"]
+shape = SubResource("CylinderShape3D_arena")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/ArenaDisc"]
+mesh = SubResource("CylinderMesh_arena")
+
+[node name="ArenaRing" type="MeshInstance3D" parent="World" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("TorusMesh_arenaring")
+
+[node name="BrazierN" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/BrazierN"]
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/BrazierN"]
+mesh = SubResource("CylinderMesh_brazier")
+
+[node name="Flame" type="MeshInstance3D" parent="World/BrazierN" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_flame")
+
+[node name="Light" type="OmniLight3D" parent="World/BrazierN"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.6
+omni_range = 8.0
+
+[node name="BrazierE" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.8, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/BrazierE"]
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/BrazierE"]
+mesh = SubResource("CylinderMesh_brazier")
+
+[node name="Flame" type="MeshInstance3D" parent="World/BrazierE" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_flame")
+
+[node name="Light" type="OmniLight3D" parent="World/BrazierE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.6
+omni_range = 8.0
+
+[node name="BrazierS" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 10)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/BrazierS"]
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/BrazierS"]
+mesh = SubResource("CylinderMesh_brazier")
+
+[node name="Flame" type="MeshInstance3D" parent="World/BrazierS" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_flame")
+
+[node name="Light" type="OmniLight3D" parent="World/BrazierS"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.6
+omni_range = 8.0
+
+[node name="BrazierW" type="StaticBody3D" parent="World" groups=["env_dark"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.8, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/BrazierW"]
+shape = SubResource("CylinderShape3D_brazier")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/BrazierW"]
+mesh = SubResource("CylinderMesh_brazier")
+
+[node name="Flame" type="MeshInstance3D" parent="World/BrazierW" groups=["env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+mesh = SubResource("SphereMesh_flame")
+
+[node name="Light" type="OmniLight3D" parent="World/BrazierW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.6
+omni_range = 8.0
+
+[node name="Branch" type="StaticBody3D" parent="." groups=["branch", "env_gold"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.45, 12)
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("5_branch")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch"]
+shape = SubResource("CylinderShape3D_branch")
+
+[node name="GlowMesh" type="MeshInstance3D" parent="Branch"]
+mesh = SubResource("CylinderMesh_branch")
+
+[node name="BranchLight" type="OmniLight3D" parent="Branch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+light_color = Color(1, 0.78, 0.32, 1)
+light_energy = 2.5
+omni_range = 9.0
+
+[node name="InteractArea" type="Area3D" parent="Branch"]
+collision_layer = 0
+collision_mask = 2
+monitoring = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Branch/InteractArea"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="PortalToCitadel" parent="." instance=ExtResource("8_portal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.0, 12)
+destination_scene = "res://scenes/Citadel.tscn"
+prompt_text = "[ E ]  Return to Citadel"
+requires_clear = true
+locked_text = "SEALED · slay the Warden"
+
+[node name="HealOrb1" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.0, -10)
+
+[node name="HealOrb2" parent="." instance=ExtResource("10_orb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.0, -10)
+
+[node name="SpawnerBoss" type="Node3D" parent="."]
+script = ExtResource("6_spawner")
+zombie_scene = ExtResource("2b_boss")
+fbx_path = "res://assets/zombies/Pumpkinhulk L Shaw.fbx"
+hp = 320
+damage = 30
+move_speed = 1.5
+zombie_palette = {
+"outline_thickness": 0.028,
+}
+
+[node name="P0" type="Marker3D" parent="SpawnerBoss"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+
+[node name="GameOver" parent="." instance=ExtResource("9_over")]
+
+[node name="UpgradeMenu" parent="." instance=ExtResource("11_up")]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.45, 10)

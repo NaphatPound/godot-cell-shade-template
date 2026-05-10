@@ -1,0 +1,464 @@
+[gd_scene load_steps=6 format=3 uid="uid://main_menu_root"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://settings_menu" path="res://scenes/SettingsMenu.tscn" id="2_set"]
+[ext_resource type="PackedScene" uid="uid://achievements_panel" path="res://scenes/AchievementsPanel.tscn" id="3_ach"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.05, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 48
+font_color = Color(1, 0.85, 0.4, 1)
+outline_size = 6
+outline_color = Color(0.04, 0.03, 0.01, 1)
+
+[node name="MainMenu" type="Control"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.02, 0.02, 0.04, 1)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -360.0
+offset_top = 30.0
+offset_right = 360.0
+offset_bottom = 110.0
+text = "AI LIMIT  ·  CEL-SHADE FRAGMENT"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_title")
+
+[node name="Subtitle" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -380.0
+offset_top = 100.0
+offset_right = 380.0
+offset_bottom = 130.0
+text = "an anime souls-like ·  WASD ·  Mouse ·  LMB attack ·  Ctrl dodge ·  Tab lock-on ·  E interact"
+horizontal_alignment = 1
+modulate = Color(0.7, 0.72, 0.78, 1)
+
+[node name="RunesHeader" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -300.0
+offset_top = 138.0
+offset_right = 300.0
+offset_bottom = 168.0
+text = "✦  RUNES  0"
+horizontal_alignment = 1
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="OutfitsLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -300.0
+offset_top = 178.0
+offset_right = 300.0
+offset_bottom = 198.0
+text = "outfit"
+horizontal_alignment = 1
+modulate = Color(0.65, 0.67, 0.72, 1)
+
+[node name="Outfits" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -300.0
+offset_top = 200.0
+offset_right = 300.0
+offset_bottom = 240.0
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Default" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Default"
+
+[node name="Crimson" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Crimson"
+
+[node name="Frost" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Frost"
+
+[node name="Eclipse" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Eclipse"
+
+[node name="Aurora" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Aurora"
+
+[node name="Bastion" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Bastion"
+
+[node name="Aether" type="Button" parent="Outfits"]
+custom_minimum_size = Vector2(180, 36)
+text = "Aether"
+
+[node name="ClassLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -300.0
+offset_top = 246.0
+offset_right = 300.0
+offset_bottom = 266.0
+text = "class"
+horizontal_alignment = 1
+modulate = Color(0.65, 0.67, 0.72, 1)
+
+[node name="Classes" type="HBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -300.0
+offset_top = 268.0
+offset_right = 300.0
+offset_bottom = 308.0
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Drifter" type="Button" parent="Classes"]
+custom_minimum_size = Vector2(180, 36)
+text = "Drifter"
+
+[node name="Vanguard" type="Button" parent="Classes"]
+custom_minimum_size = Vector2(180, 36)
+text = "Vanguard"
+
+[node name="Nimble" type="Button" parent="Classes"]
+custom_minimum_size = Vector2(180, 36)
+text = "Nimble"
+
+[node name="ClassDescription" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -380.0
+offset_top = 312.0
+offset_right = 380.0
+offset_bottom = 332.0
+text = ""
+horizontal_alignment = 1
+modulate = Color(0.85, 0.78, 0.55, 1)
+
+[node name="StreakMedals" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -380.0
+offset_top = 384.0
+offset_right = 380.0
+offset_bottom = 404.0
+text = ""
+horizontal_alignment = 1
+modulate = Color(1.30, 0.95, 0.45, 1)
+
+[node name="DailyButton" type="Button" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -360.0
+offset_top = 340.0
+offset_right = 360.0
+offset_bottom = 380.0
+text = "DAILY CHALLENGE"
+modulate = Color(1.20, 0.78, 0.45, 1)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Buttons" type="VBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(0, 340)
+theme_override_constants/separation = 8
+
+[node name="Start" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Bastion  (Arena 1)"
+
+[node name="Causeway" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Causeway  (Bridge)"
+
+[node name="Citadel" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Citadel  (Arena 2)"
+
+[node name="Sanctum" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Sanctum  (Boss)"
+
+[node name="Cathedral" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Cathedral  (Tower)"
+
+[node name="Garden" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Garden  (Open)"
+
+[node name="Crypt" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Crypt  (Corridors)"
+
+[node name="Trials" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Bridge of Trials  (Gauntlet)"
+
+[node name="Spire" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Spire  (Lifts)"
+
+[node name="Abyss" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Abyss  (Wave arena)"
+
+[node name="Tide" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Tide  (Rising water)"
+
+[node name="Maze" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Maze  (Stalkers)"
+
+[node name="GardenTrials" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Garden of Trials  (Open + waves)"
+
+[node name="Foundry" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Foundry  (Catwalks + turrets)"
+
+[node name="LiftSpiral" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Lift Spiral  (Orbit platforms)"
+
+[node name="CrystalGarden" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Crystal Garden  (Breakable cover)"
+
+[node name="Aerie" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Aerie  (Sky towers)"
+
+[node name="Forge" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Forge  (Hazard tiles)"
+
+[node name="VerdantTrial" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Verdant Trial  (Hedge maze)"
+
+[node name="Vault" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Vault  (1v1 duel)"
+
+[node name="Steppe" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Steppe  (Open horde)"
+
+[node name="Glasshouse" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Glasshouse  (Fragile floor)"
+
+[node name="Conduit" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Conduit  (Crosswinds)"
+
+[node name="Reliquary" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Reliquary  (Pacifist guards)"
+
+[node name="Cinder" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Cinder  (Molten foundry)"
+
+[node name="Glacier" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Glacier  (Slip arena)"
+
+[node name="Tempest" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Tempest  (Storm + lobbers)"
+
+[node name="Atrium" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Atrium  (Pendulums)"
+
+[node name="Drowned" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Drowned  (Flood + fire boss)"
+
+[node name="Inversion" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Inversion  (Antigrav)"
+
+[node name="Hatchery" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Hatchery  (Splitters)"
+
+[node name="Marsh" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Marsh  (Slip + chip)"
+
+[node name="Aerial" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Aerial  (Slam platforms)"
+
+[node name="Hollow" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Hollow  (Frost trail boss)"
+
+[node name="Sanctuary" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Sanctuary  (Shrines + heals)"
+
+[node name="Mirage" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Mirage  (Mirror reflectors)"
+
+[node name="Echo" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Echo  (Mirror+Lobber+Splitter)"
+
+[node name="Vortex" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Vortex  (Storm + antigrav)"
+
+[node name="Crucible" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Crucible  (1 of each foe)"
+
+[node name="Crown" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Crown  (3 mini-bosses)"
+
+[node name="Caldera" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Caldera  (Hot core + ice ring)"
+
+[node name="Procession" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Procession  (Walkway gauntlet)"
+
+[node name="VaultOfFaces" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Vault of Faces  (Mirror corridor)"
+
+[node name="LastRefrain" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Last Refrain  (Mini-bosses + brood)"
+
+[node name="Apex" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Apex  (Boss + storm + grav)"
+
+[node name="Antechamber" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Antechamber  (Shrines + 4 Yaku)"
+
+[node name="Loom" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Loom  (Splitters + lobber + storm)"
+
+[node name="Tessera" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Tessera  (3x3 hazard grid)"
+
+[node name="Apotheosis" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Apotheosis  (Perfect mirrors + boss)"
+
+[node name="Threshold" type="Button" parent="Panel/Buttons"]
+custom_minimum_size = Vector2(0, 40)
+text = "Threshold  (Final boss)"
+
+[node name="FooterRow" type="HBoxContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -68.0
+offset_right = 200.0
+offset_bottom = -24.0
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Settings" type="Button" parent="FooterRow"]
+custom_minimum_size = Vector2(150, 40)
+text = "Settings"
+
+[node name="Achievements" type="Button" parent="FooterRow"]
+custom_minimum_size = Vector2(150, 40)
+text = "Achievements"
+
+[node name="Reset" type="Button" parent="FooterRow"]
+custom_minimum_size = Vector2(150, 40)
+text = "Reset Progress"
+
+[node name="Quit" type="Button" parent="FooterRow"]
+custom_minimum_size = Vector2(150, 40)
+text = "Quit"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("2_set")]
+
+[node name="AchievementsPanel" parent="." instance=ExtResource("3_ach")]

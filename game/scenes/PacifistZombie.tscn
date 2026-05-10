@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://pacifist_zombie_root"]
+
+[ext_resource type="Script" path="res://scripts/pacifist_zombie.gd" id="1_pacifist"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_atk"]
+size = Vector3(1.0, 1.4, 1.4)
+
+[node name="PacifistZombie" type="CharacterBody3D" groups=["zombie", "pacifist"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_pacifist")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_body")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+
+[node name="ModelContainer" type="Node3D" parent="."]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 1.2
+path_max_distance = 25.0
+avoidance_enabled = true
+radius = 0.45
+
+[node name="AttackHitbox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.9)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AttackHitbox"]
+shape = SubResource("BoxShape3D_atk")

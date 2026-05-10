@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3 uid="uid://pause_menu"]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.04, 0.04, 0.08, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.78, 0.32, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="Dimmer" type="ColorRect" parent="Root"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 0
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -130.0
+offset_right = 160.0
+offset_bottom = 130.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Buttons" type="VBoxContainer" parent="Root/Panel"]
+process_mode = 3
+custom_minimum_size = Vector2(0, 240)
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Panel/Buttons"]
+text = "PAUSED"
+horizontal_alignment = 1
+modulate = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+
+[node name="Resume" type="Button" parent="Root/Panel/Buttons"]
+process_mode = 3
+custom_minimum_size = Vector2(0, 38)
+text = "Resume  (Esc)"
+
+[node name="Restart" type="Button" parent="Root/Panel/Buttons"]
+process_mode = 3
+custom_minimum_size = Vector2(0, 38)
+text = "Restart Arena"
+
+[node name="Quit" type="Button" parent="Root/Panel/Buttons"]
+process_mode = 3
+custom_minimum_size = Vector2(0, 38)
+text = "Quit to Desktop"

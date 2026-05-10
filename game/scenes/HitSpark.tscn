@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://hit_spark"]
+
+[ext_resource type="Script" path="res://scripts/hit_spark.gd" id="1_spark"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_spark"]
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 4
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_spark"]
+emission_shape = 1
+emission_sphere_radius = 0.15
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 3.0
+initial_velocity_max = 6.5
+gravity = Vector3(0, -10, 0)
+scale_min = 0.5
+scale_max = 1.4
+color = Color(1.4, 1.05, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spark"]
+shading_mode = 0
+albedo_color = Color(1.4, 1.1, 0.6, 1)
+emission_enabled = true
+emission = Color(1.4, 1.1, 0.6, 1)
+emission_energy_multiplier = 2.0
+
+[node name="HitSpark" type="Node3D"]
+script = ExtResource("1_spark")
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+amount = 18
+lifetime = 0.4
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("PPM_spark")
+draw_pass_1 = SubResource("SphereMesh_spark")
+material_override = SubResource("StandardMaterial3D_spark")
+
+[node name="Flash" type="OmniLight3D" parent="."]
+light_color = Color(1.4, 1.1, 0.6, 1)
+light_energy = 5.0
+omni_range = 3.0
